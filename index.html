@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Copiloto moto</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a4da3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<div id="map"></div>
+<section id="turn" hidden>
+  <div id="arrow"></div>
+  <div><b id="td"></b><span id="tt"></span></div>
+  <p id="after"></p>
+</section>
+<div id="msg" role="status" hidden></div>
+<button id="center" class="round" hidden>Centrar</button>
+
+<main id="home">
+  <form id="search">
+    <input id="q" type="search" placeholder="¿Adónde vamos?" autocomplete="off" enterkeyhint="search" aria-label="Destino">
+    <button type="button" id="dictate" hidden>Dictar</button><button>Buscar</button>
+  </form>
+  <ul id="list"></ul>
+  <details><summary>Ajustes de voz y ruta</summary>
+    <label>Voz <select id="voice"></select></label>
+    <label>Ritmo <select id="rate"><option value="0.9">Pausado</option><option value="1" selected>Normal</option><option value="1.15">Rápido</option></select></label>
+    <label>Contarme cómo vamos <select id="chat"><option value="0">Nunca</option><option value="5">Cada 5 min</option><option value="10" selected>Cada 10 min</option><option value="20">Cada 20 min</option></select></label>
+    <label>Avisarme si paso de <select id="limit"><option value="0" selected>Sin aviso</option><option>50</option><option>80</option><option>90</option><option>100</option><option>120</option></select></label>
+    <button type="button" id="test">Probar la voz en el casco</button>
+  </details>
+  <small>Prepara la ruta parado. Mantén la pantalla encendida: si se bloquea, la voz se corta.</small>
+</main>
+
+<main id="preview" hidden>
+  <h1 id="pname"></h1><p id="pinfo"></p>
+  <button id="go" class="big">Arrancar</button>
+  <div class="row"><button id="sim">Simular</button><button id="back">Volver</button></div>
+</main>
+
+<footer id="ride" hidden>
+  <button id="status" aria-label="Decirme cuánto falta"><span><b id="kmh">0</b>km/h</span><span><b id="eta"></b>llegada</span><span><b id="left"></b><i id="mins"></i></span></button>
+  <div class="row"><button id="talk" class="big" hidden>Hablar</button><button id="repeat">Repetir</button><button id="mute">Silenciar</button><button id="stop">Terminar</button></div>
+</footer>
+<script src="vendor/maplibre-gl.js"></script><script type="module" src="app.js"></script>
+</body></html>
